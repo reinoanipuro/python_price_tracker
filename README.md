@@ -46,5 +46,3 @@ Run unit tests with `pytest`:
 pytest -q
 ```
 
-## License
-MIT — see `LICENSE` file.
