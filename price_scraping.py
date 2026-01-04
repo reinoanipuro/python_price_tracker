@@ -106,8 +106,6 @@ def append_rows_to_csv(filename: str, rows: List[Dict[str, str]]) -> None:
             })
 
 
-# --- Parsing logic --------------------------------------------------------
-
 def fetch_playwright(url: str, selector: str) -> Optional[str]:
     try:
         with sync_playwright() as p:
@@ -184,11 +182,6 @@ def get_store_url(name: str) -> str:
 
 
 def send_price_drop_notification(drops: List[Dict[str, object]]) -> None:
-    """Send a price-drop notification via Telegram.
-
-    Reads TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID from environment variables.
-    If not set, the function will print a message and skip sending.
-    """
     if not drops:
         return
 
@@ -232,8 +225,7 @@ def main() -> None:
         raw = get_price_for_store(s)
         val = normalize_price(raw)
         results.append({"store": s["name"], "raw": raw or "", "price": val})
-        # TEST OVERRIDE: force Prisma price to 800 for testing price-drop behavior
-        if s["name"] == "Prisma": results[-1]["price"] = 690.0
+        
 
     # Print summary
     for r in results:
