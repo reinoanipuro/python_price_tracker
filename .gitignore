@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/
+# Optionally exclude local-only secrets files
+secrets.yml
+secrets.json
+# Node / other
+node_modules/
