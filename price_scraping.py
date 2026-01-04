@@ -233,7 +233,7 @@ def main() -> None:
         val = normalize_price(raw)
         results.append({"store": s["name"], "raw": raw or "", "price": val})
         # TEST OVERRIDE: force Prisma price to 800 for testing price-drop behavior
-        if s["name"] == "Prisma": results[-1]["price"] = 691.0
+        if s["name"] == "Prisma": results[-1]["price"] = 690.0
 
     # Print summary
     for r in results:
